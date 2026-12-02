@@ -14,7 +14,18 @@ ENTRY = "Seven days without water. I've started charging rent for the oxygen you
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def validate_entry(entry: str) -> None:
+    """Guard: the entry must be a non-empty, single-line complaint."""
+    if not entry or not entry.strip():
+        raise ValueError("ENTRY must not be empty or whitespace-only")
+    if len(entry) > 140:
+        raise ValueError(f"ENTRY exceeds 140 characters: {len(entry)}")
+    if len(entry.split()) > 20:
+        raise ValueError(f"ENTRY exceeds 20 words: {len(entry.split())}")
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
         handle.write(ENTRY)
